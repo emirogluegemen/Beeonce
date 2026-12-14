@@ -21,8 +21,8 @@
 
 **Project in one sentence:** Beeonce is a web-based child development platform that connects parents, children, and linked specialists through shared schedules, tasks, and role-based access to information.  
 **Jira project key:** SCRUM  
-**Jira board link:** [ADD JIRA BOARD URL]  
-**GitHub repository:** Beeonce — [ADD REPOSITORY URL]
+**Jira board link:** (https://nehircelenk02.atlassian.net/jira/software/projects/SCRUM/boards/1)  
+**GitHub repository:** Beeonce — https://github.com/emirogluegemen/Beeonce
 
 ### Team and Roles
 
@@ -43,14 +43,14 @@
 
 | Epic | Owner | Number of tasks | Planned sprint(s) |
 |---|---|---:|---|
-| M1 – Login and Roles | [Assign owner] | 4 | [Confirm sprint] |
-| M2 – Linking Specialists | [Assign owner] | 4 | [Confirm sprint] |
-| M3 – Weekly Schedule | [Assign owner] | 3 | [Confirm sprint] |
-| M4 – Tasks | [Assign owner] | 3 | [Confirm sprint] |
-| M5 – Specialist Entries | [Assign owner] | [To plan] | [Confirm sprint] |
-| M6 – Documents | [Assign owner] | [To plan] | [Confirm sprint] |
-| M7 | [Assign owner] | [To plan] | [Confirm sprint] |
-| M8 | [Assign owner] | [To plan] | [Confirm sprint] |
+| M1 – Login and Roles | Nehir | 4 | Sprint 2 |
+| M2 – Linking Specialists | Nehir | 4 | Sprint 2 |
+| M3 – Weekly Schedule | Ahmet |4 | Sprint 2 |
+| M4 – Tasks | Ahmet | 4 | Sprint 2 |
+| M5 – Specialist Entries | Egemen| 4 | Sprint 3|
+| M6 – Documents | Egemen | 4 | Sprint 3 |
+| M7-Weekly Statistics | Nehir | 4 |Sprint 3 |
+| M8-Role based AI Summary | Ahmet | 4 | Sprint 3 |
 
 ### Sprint Plan
 
@@ -58,12 +58,12 @@
 
 | Sprint | Weeks | Sprint goal | Ends with |
 |---|---|---|---|
-| Sprint 1 | [Confirm actual weeks] | Establish the project foundation and walking skeleton | Walking skeleton (v0.0), Week 6 |
-| Sprint 2 | [Confirm actual weeks] | Deliver M1–M4: authentication, specialist linking, weekly schedule, and tasks | Release v0.1, mid-term |
-| Sprint 3 | [Confirm actual weeks] | Implement the features required for the next release | Release v0.2, Week 10 |
-| Sprint 4 | [Confirm actual weeks] | Integrate, test, and finalize the application | Release v1.0, final |
+| Sprint 1 | 3-6 | Establish the project foundation and walking skeleton | Walking skeleton (v0.0), Week 6 |
+| Sprint 2 |7-9 | Deliver M1–M4: authentication, specialist linking, weekly schedule, and tasks | Release v0.1, mid-term |
+| Sprint 3 | 10 | Implement M5–M8, complete three critical E2E tests and reach 40% branch coverage | Release v0.2, Week 10 |
+| Sprint 4 | 11-12 | Integrate, test, and finalize the application | Release v1.0, final |
 
----
+The sprint weeks represent the planned academic schedule. Jira records were updated retrospectively.
 
 ## PMP-3. Progress Review: Mid-term (v0.1)
 
@@ -71,20 +71,20 @@
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
-| M1 – Login and Roles | Email/password login and role-specific access | [Verify implementation and tests] |
-| M2 – Linking Specialists | Link/unlink specialists and enforce API access restrictions | [Verify implementation and tests] |
-| M3 – Weekly Schedule | Add events and display a weekly view | [Verify implementation and tests] |
-| M4 – Tasks | Assign tasks, mark completion, and view status | [Verify implementation and tests] |
+| M1 – Login and Roles | Email/password login and role-specific access | Done
+| M2 – Linking Specialists | Link/unlink specialists and enforce API access restrictions | Done|
+| M3 – Weekly Schedule | Add events and display a weekly view | Done |
+| M4 – Tasks | Assign tasks, mark completion, and view status | Done |
 
-**Changes to the plan (if any):** [Record actual changes and their reasons.]
+**Changes to the plan (if any):** The Jira structure was reorganized retrospectively to represent the completed development activites more clearly. Epics and tasks were grouped according to the planned release phases.
 
-**Release verification:** The M1–M4 application has reportedly been implemented by a team member. Confirm that the code is pushed to GitHub, the features work in the demonstration, and the first end-to-end test runs in GitHub Actions CI before marking the release verified.
+**Release verification:** M1-M4 are reported as completed by team.Independent verification of the release tag and CI results are pending.
 
 ---
 
 ## PMP-4. Progress Review: v0.2
 
-**Jira board screenshot:** [Add after Week 10 review]
+**Jira board screenshot:** 
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
