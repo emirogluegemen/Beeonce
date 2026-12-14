@@ -84,7 +84,7 @@ The sprint weeks represent the planned academic schedule. Jira records were upda
 
 ## PMP-4. Progress Review: v0.2
 
-**Jira board screenshot:** ![Sprint 3 Jira Board](img/pmp4-jira.png)
+**Jira board screenshot:** ![Sprint 3 Jira Board](img/pmp4.png)
 
 
 ![Sprint 3 Jira Board](docs/img/pmp4-jira.png)
