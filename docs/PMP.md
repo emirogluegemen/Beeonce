@@ -67,7 +67,10 @@ The sprint weeks represent the planned academic schedule. Jira records were upda
 
 ## PMP-3. Progress Review: Mid-term (v0.1)
 
-**Jira board screenshot:** [Add screenshot path, e.g. `docs/img/jira-midterm.png`]
+
+**Jira progress evidence (retrospective):**
+
+![M1-M4 Completion Status](img/pmp3.png)
 
 | Epic | Planned for this point | Status (Done / In progress / Not started) |
 |---|---|---|
