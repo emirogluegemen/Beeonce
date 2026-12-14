@@ -84,33 +84,53 @@ The sprint weeks represent the planned academic schedule. Jira records were upda
 
 ## PMP-4. Progress Review: v0.2
 
-**Jira board screenshot:** 
+**Jira board screenshot:**
 
-| Epic | Planned for this point | Status (Done / In progress / Not started) |
+![Sprint 3 Jira Board](docs/img/pmp4-jira.png)
+
+| Epic | Planned for this point | Status |
 |---|---|---|
-| M5 | [Confirm acceptance criteria] | Not started / [Update] |
-| M6 | [Confirm acceptance criteria] | Not started / [Update] |
-| M7 | [Confirm acceptance criteria] | Not started / [Update] |
-| M8 | [Confirm acceptance criteria] | Not started / [Update] |
+| M5 | Specialist observations, editing and access control | In progress |
+| M6 | Document upload, listing and download | In progress |
+| M7 | Weekly statistics and completion rates | In progress |
+| M8 | Role-based AI summaries and mock mode | In progress |
 
-**Changes to the plan (if any):** [Complete during v0.2 review.]
+### Sprint 3 Progress
+
+| Status | Number of tasks | Percentage |
+|---|---:|---:|
+| In Progress | 10 | 47.6% |
+| In Review | 11 | 52.4% |
+| Done | 0 | 0% |
+| Total | 21 | 100% |
+
+**Changes to the plan (if any):**
+
+Additional time is required for code review, integration testing and release verification. Jira was reorganized to reflect the current project status. End-to-end test results and branch coverage still need to be verified.
 
 ---
 
 ## PMP-5. Progress Review: Final (v1.0)
 
-**Jira board screenshot:** [Add during final review]
+**Jira board screenshot:** Pending final review.
 
-| Epic | Planned for this point | Status (Done / In progress / Not started) |
+| Epic | Planned for this point | Status |
 |---|---|---|
-| M1–M4 | Confirm complete v0.1 functionality and regression tests | [Update at final] |
-| M5–M8 | Confirm remaining functionality and acceptance criteria | [Update at final] |
+| M1-M4 | Verify existing functionality and regression tests | In progress |
+| M5-M8 | Complete remaining functionality and acceptance tests | In progress |
 
-**Changes to the plan (if any):** [Complete during final review.]
+**Changes to the plan (if any):**
+
+Final integration, end-to-end testing, bug fixing and release verification are planned for Sprint 4. The final status will be updated after testing.
 
 ---
 
 ## PMP-6. Retrospective
 
-- **What worked well in using Jira:** [Complete after the project.]
-- **What we would do differently:** [Complete after the project.]
+- **What worked well in using Jira:** Dividing the project into epics and smaller tasks helped us organize our work. Sprint planning made the release goals clearer, and the Jira board helped us track development and review activities.
+
+- **What we would do differently:** We would set up Jira earlier, assign responsibilities and deadlines at the beginning, update task statuses regularly, and verify test results before marking tasks as completed.
+
+This retrospective will be reviewed again after the final evaluation.
+
+
