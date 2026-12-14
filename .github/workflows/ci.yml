@@ -1,0 +1,45 @@
+name: v0.2 M1-M8 tests, coverage and release build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      AI_MODE: mock
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Configure synthetic-only database and mock AI
+        run: cp .env.example server/.env
+      - name: Seed fictional data
+        run: npm run seed
+      - name: Run API, unit and frontend tests; enforce >=40% server branch coverage
+        run: npm run test:coverage
+      - name: Production frontend build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Three critical flows (plus v0.1 regression browser tests)
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+          AI_MODE: mock
+      - name: Upload coverage and failure reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v02-test-results
+          path: |
+            coverage/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
