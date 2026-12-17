@@ -1,12 +1,26 @@
 const { test, expect } = require('@playwright/test');
-test.describe.configure({ mode: 'serial' });
+// Each flow is independent; one failure must not silently skip the others.
 async function login(page, email) {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password').fill('Demo1234!');
+  const responsePromise = page.waitForResponse(response =>
+    response.url().includes('/api/auth/login') && response.request().method() === 'POST'
+  );
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  const response = await responsePromise;
+  expect(response.status(), `Login API failed for ${email}: ${await response.text()}`).toBe(200);
+  const role = email.startsWith('child@') ? 'child'
+    : email.startsWith('parent@') ? 'parent' : 'specialist';
+  await expect(page).toHaveURL(new RegExp(`/${role}$`), { timeout: 10000 });
+  const token = await page.evaluate(() => localStorage.getItem('seng383-demo-token'));
+  expect(token, `No JWT was stored after login for ${email}`).toBeTruthy();
 }
-async function logout(page) { await page.getByRole('button', { name: 'Sign out' }).click(); }
+async function logout(page) {
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page).toHaveURL(/\/login$/, { timeout: 10000 });
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+}
 function monday() {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7);
@@ -53,29 +67,50 @@ test('M3 — parent creates an event and child sees it in the same week', async 
   await form.getByLabel('Starts').fill(`${week}T12:00`);
   await form.getByLabel('Ends').fill(`${week}T13:00`);
   await form.getByRole('button', { name: 'Add to schedule' }).click();
-  await expect(page.getByText('E2E art workshop')).toBeVisible();
+  await expect(page.getByText('E2E art workshop', { exact: true })).toBeVisible();
   await logout(page);
   await login(page, 'child@demo.test');
-  await expect(page.getByText('E2E art workshop')).toBeVisible();
+  await expect(page.getByText('E2E art workshop', { exact: true })).toBeVisible();
   await expect(page.getByRole('form', { name: 'Add an event' })).toHaveCount(0);
 });
 
 test('M4 — parent assigns task, child completes, parent sees completed', async ({ page }) => {
+  const title = 'E2E build a paper rocket';
   const week = monday();
   await login(page, 'parent@demo.test');
+
   const form = page.getByRole('form', { name: 'Assign a task' });
-  await form.getByLabel('Task title').fill('E2E build a paper rocket');
+  await form.getByLabel('Task title').fill(title);
   await form.getByLabel('Description').fill('Fold a sheet of paper with supervision.');
   await form.getByLabel('Development area').selectOption('motor');
   await form.getByLabel('Due date').fill(week);
   await form.getByRole('button', { name: 'Assign task' }).click();
-  await expect(page.getByText('E2E build a paper rocket')).toBeVisible();
+
+  const parentTask = page.locator('#tasks .task-item').filter({ hasText: title });
+  await expect(parentTask).toHaveCount(1);
+  await expect(parentTask.getByText('Pending', { exact: true })).toBeVisible();
+
   await logout(page);
   await login(page, 'child@demo.test');
-  await page.getByRole('button', { name: 'Mark E2E build a paper rocket as done' }).click();
-  await expect(page.getByText('E2E build a paper rocket')).toBeVisible();
+
+  const childTask = page.locator('#tasks .task-item').filter({ hasText: title });
+  await expect(childTask).toHaveCount(1);
+  const completionResponsePromise = page.waitForResponse(response =>
+    response.url().includes('/api/tasks/') &&
+    response.url().endsWith('/completion') &&
+    response.request().method() === 'PATCH'
+  );
+  await childTask.getByRole('button', { name: `Mark ${title} as done` }).click();
+  const completionResponse = await completionResponsePromise;
+  expect(completionResponse.status(),
+    `Task completion API failed: ${await completionResponse.text()}`
+  ).toBe(200);
+  // Wait for the actual state change; the title alone is not proof of completion.
+  await expect(childTask.getByText('Completed', { exact: true })).toBeVisible();
+
   await logout(page);
   await login(page, 'parent@demo.test');
-  const row = page.getByRole('listitem').filter({ hasText: 'E2E build a paper rocket' });
-  await expect(row.getByText('Completed', { exact: true })).toBeVisible();
+  const verifiedParentTask = page.locator('#tasks .task-item').filter({ hasText: title });
+  await expect(verifiedParentTask).toHaveCount(1);
+  await expect(verifiedParentTask.getByText('Completed', { exact: true })).toBeVisible();
 });
