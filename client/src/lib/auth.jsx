@@ -16,8 +16,16 @@ export function AuthProvider({ children }) {
         const data = await request('/auth/me', { token });
         if (active) { setUser(data.user); setLoading(false); }
       } catch {
-        localStorage.removeItem(KEY);
-        if (active) { setToken(null); setUser(null); setLoading(false); }
+        // A previous /auth/me request may finish after a new login. Never
+        // clear a newer session in response to an obsolete authentication check.
+        if (active) {
+          if (localStorage.getItem(KEY) === token) {
+            localStorage.removeItem(KEY);
+            setToken(null);
+            setUser(null);
+          }
+          setLoading(false);
+        }
       }
     }
     restore();

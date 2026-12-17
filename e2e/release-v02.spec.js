@@ -1,12 +1,26 @@
 const { test, expect } = require('@playwright/test');
-test.describe.configure({mode:'serial'});
-async function login(page,email){
+// Each flow is independent; one failure must not silently skip the others.
+async function login(page, email) {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password').fill('Demo1234!');
-  await page.getByRole('button',{name:'Sign in',exact:true}).click();
+  const responsePromise = page.waitForResponse(response =>
+    response.url().includes('/api/auth/login') && response.request().method() === 'POST'
+  );
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  const response = await responsePromise;
+  expect(response.status(), `Login API failed for ${email}: ${await response.text()}`).toBe(200);
+  const role = email.startsWith('child@') ? 'child'
+    : email.startsWith('parent@') ? 'parent' : 'specialist';
+  await expect(page).toHaveURL(new RegExp(`/${role}$`), { timeout: 10000 });
+  const token = await page.evaluate(() => localStorage.getItem('seng383-demo-token'));
+  expect(token, `No JWT was stored after login for ${email}`).toBeTruthy();
 }
-async function logout(page){ await page.getByRole('button',{name:'Sign out'}).click(); }
+async function logout(page) {
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page).toHaveURL(/\/login$/, { timeout: 10000 });
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+}
 function monday(){const d=new Date();d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);}
 
 // Critical flow 1: M1+M2+M5 -- specialist creates/edits an observation,
