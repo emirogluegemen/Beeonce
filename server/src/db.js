@@ -1,3 +1,4 @@
+
 'use strict';
 
 const fs = require('node:fs');
@@ -73,6 +74,30 @@ CREATE TABLE IF NOT EXISTS documents (
   mime_type TEXT NOT NULL,
   size_bytes INTEGER NOT NULL,
   uploaded_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_summaries (
+  id INTEGER PRIMARY KEY,
+  child_id INTEGER NOT NULL REFERENCES children(id) ON DELETE CASCADE,
+  requested_by_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  reader_role TEXT NOT NULL CHECK(reader_role IN ('parent','specialist')),
+  week_start TEXT NOT NULL,
+  summary_text TEXT NOT NULL,
+  provider_mode TEXT NOT NULL,
+  generated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ai_summary_sources (
+  summary_id INTEGER NOT NULL REFERENCES ai_summaries(id) ON DELETE CASCADE,
+  record_type TEXT NOT NULL CHECK(record_type IN ('task','event','observation','document')),
+  record_id INTEGER NOT NULL,
+  PRIMARY KEY(summary_id,record_type,record_id)
+);
+CREATE TABLE IF NOT EXISTS ai_feedback (
+  id INTEGER PRIMARY KEY,
+  summary_id INTEGER NOT NULL REFERENCES ai_summaries(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  rating TEXT NOT NULL CHECK(rating IN ('helpful','incorrect')),
+  created_at TEXT NOT NULL,
+  UNIQUE(summary_id,user_id)
 );
 CREATE INDEX IF NOT EXISTS idx_observations_child_date ON observations(child_id, observed_on);
 CREATE INDEX IF NOT EXISTS idx_documents_child_date ON documents(child_id, uploaded_at);
