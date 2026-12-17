@@ -114,27 +114,63 @@ Additional time is required for code review, integration testing and release ver
 
 ---
 
+
 ## PMP-5. Progress Review: Final (v1.0)
 
-**Jira board screenshot:** Pending final review.
+**Final Jira progress evidence:**
 
-| Epic | Planned for this point | Status |
+![Final M1-M8 Completion Status](img/pmp5.png)
+
+| Epic | Delivered functionality | Jira status |
 |---|---|---|
-| M1-M4 | Verify existing functionality and regression tests | In progress |
-| M5-M8 | Complete remaining functionality and acceptance tests | In progress |
+| M1 | Login and role-based access | Done |
+| M2 | Linking specialists and access control | Done |
+| M3 | Weekly schedule management | Done |
+| M4 | Task assignment and completion | Done |
+| M5 | Specialist observations and editing | Done |
+| M6 | Document upload, download and access control | Done |
+| M7 | Weekly completion statistics | Done |
+| M8 | Role-based AI summaries, source records and feedback | Done |
 
-**Changes to the plan (if any):**
+### Testing and Quality Results
 
-Final integration, end-to-end testing, bug fixing and release verification are planned for Sprint 4. The final status will be updated after testing.
+| Metric | Result |
+|---|---:|
+| Backend automated tests | 31/31 passed |
+| Frontend automated tests | 6/6 passed |
+| End-to-end tests | 7/7 passed |
+| Total automated tests | 44/44 passed |
+| Backend branch coverage (local run) | 81.20% |
+| Required final branch coverage | 60% |
+| GitHub Actions | Success |
+
+The updated CI workflow successfully completed on 17 December 2026 (commit de540fc). The AI summary functionality was tested in mock mode; live Gemini API execution has not been independently verified.
+
+### Changes to the Plan
+
+During final verification, we identified problems in the E2E test synchronization and selectors. We corrected these issues and successfully reran the CI workflow.
+
+We also identified a missing AI feedback requirement and implemented the Helpful and Incorrect controls, database persistence, authorization checks, and automated tests.
+
+### Final Release Status
+
+The implementation of M1–M8 and automated verification are complete on the feature branch. Final integration into the main branch, release tagging and demo preparation are pending.
 
 ---
 
 ## PMP-6. Retrospective
 
-- **What worked well in using Jira:** Dividing the project into epics and smaller tasks helped us organize our work. Sprint planning made the release goals clearer, and the Jira board helped us track development and review activities.
+### What worked well in using Jira?
 
-- **What we would do differently:** We would set up Jira earlier, assign responsibilities and deadlines at the beginning, update task statuses regularly, and verify test results before marking tasks as completed.
+- Dividing the project into eight epics helped us organize the development work.
+- Assigning tasks to team members made responsibilities clearer.
+- Jira helped us track development, review and testing activities.
+- GitHub Actions helped us identify test failures before the final release.
 
-This retrospective will be reviewed again after the final evaluation.
+### What would we do differently?
 
-
+- Update Jira task statuses more regularly throughout development.
+- Assign due dates and responsibilities earlier.
+- Review the SRS acceptance criteria before considering implementation complete.
+- Run integration and E2E tests earlier instead of leaving them until the final stage.
+- Keep the release branch and main branch synchronized during development.
